@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Delete Event — Eventify{% endblock %}
+
+{% block content %}
+<section style="
+  background: url('/media/project.png') no-repeat center center;
+  background-size: cover;
+  background-position: center;
+  padding: 96px 0 80px;
+  position: relative;
+  overflow: hidden;
+">
+  <div class="container my-5" style="max-width:500px;">
+    <div style="
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    ">
+      <div style="font-size:56px; margin-bottom:16px;">🗑️</div>
+      <h2 style="margin-bottom:12px;">Delete Event?</h2>
+      <p style="color:gray; margin-bottom:32px;">
+        You're about to permanently delete <strong style="color:black;">{{ event.title }}</strong>.
+        This cannot be undone and all registrations will be lost.
+      </p>
+      <form method="POST" class="d-flex gap-3 justify-content-center">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-sm" style="
+          background:crimson; color:white; border:none; border-radius:50px;
+          padding:10px 28px; font-weight:600;">
+          Yes, Delete
+        </button>
+        <a href="{% url 'event_detail' event.pk %}" class="btn btn-outline-brand btn-sm">
+          Cancel
+        </a>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

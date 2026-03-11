@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Cancel Registration — Eventify{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width:480px;">
+  <div style="background:black; border:1px solid dimgray; border-radius:20px; padding:40px; text-align:center;">
+    <div style="font-size:48px; margin-bottom:16px;">⚠️</div>
+    <h2 style="margin-bottom:12px;">Cancel Registration?</h2>
+    <p style="color:gray; margin-bottom:32px;">
+      Are you sure you want to cancel your spot at
+      <strong style="color:white;">{{ registration.event.title }}</strong>?
+    </p>
+    <form method="POST" class="d-flex gap-3 justify-content-center">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-brand btn-sm" style="padding:10px 28px;">
+        Yes, Cancel
+      </button>
+      <a href="{% url 'my_tickets' %}" class="btn btn-outline-brand btn-sm">Keep my spot</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

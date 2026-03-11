@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}{{ action }} Event — Eventify{% endblock %}
+
+{% block content %}
+<div class="container my-5" style="max-width:720px;">
+
+  <div class="mb-4">
+    <h1 style="font-size:32px;">{{ action }} Event</h1>
+    <p style="color:gray;">
+      {% if action == 'Create' %}Fill in the details for your new event.
+      {% else %}Update your event details below.{% endif %}
+    </p>
+  </div>
+
+  <div style="background:black; border:1px solid dimgray; border-radius:20px; padding:40px;">
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Non-field errors (e.g. from clean()) -->
+      {% if form.non_field_errors %}
+        <div class="alert alert-danger" style="background:darkred; color:tomato; border:1px solid tomato; padding:15px; border-radius:10px;">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <!-- Loop through every field and render it nicely -->
+      {% for field in form %}
+        <div class="mb-4">
+          <label class="form-label" for="{{ field.id_for_label }}">
+            {{ field.label }}
+            {% if field.field.required %}<span style="color:crimson;">*</span>{% endif %}
+          </label>
+
+          <!-- Add Bootstrap classes to the field widget -->
+          {% if field.field.widget.input_type == 'checkbox' %}
+            <div class="form-check">
+              {{ field }}
+              <label class="form-check-label" for="{{ field.id_for_label }}" style="color:gray;">
+                Publish this event (visible to everyone)
+              </label>
+            </div>
+          {% else %}
+            <div>{{ field }}</div>
+          {% endif %}
+
+          <!-- Help text -->
+          {% if field.help_text %}
+            <div class="form-text" style="color:gray; font-size:12px;">{{ field.help_text }}</div>
+          {% endif %}
+
+          <!-- Field errors -->
+          {% if field.errors %}
+            <div style="color:crimson; font-size:13px; margin-top:4px;">
+              {{ field.errors|join:", " }}
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+
+      <hr class="my-4" style="border-color:dimgray;">
+
+      <div class="d-flex gap-3">
+        <button type="submit" class="btn btn-brand" style="padding:11px 32px;">
+          {% if action == 'Create' %}
+            <i class="bi bi-plus-circle me-1"></i> Create Event
+          {% else %}
+            <i class="bi bi-check-circle me-1"></i> Save Changes
+          {% endif %}
+        </button>
+        <a href="{% if event %}{% url 'event_detail' event.pk %}{% else %}{% url 'event_list' %}{% endif %}"
+           class="btn btn-outline-brand" style="padding:11px 32px;">
+          Cancel
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Sign Up — Eventify{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+  <div style="text-align:center; margin-bottom:32px;">
+    <a href="{% url 'home' %}" style="font-family:'Syne',sans-serif; font-size:28px; font-weight:800; color:crimson;">⚡ Eventify</a>
+    <h2 style="margin-top:16px; font-size:24px;">Create your account</h2>
+    <p style="color:gray; font-size:14px;">Free forever. No credit card needed.</p>
+  </div>
+
+  <form method="POST">
+    {% csrf_token %}
+
+    {% for field in form %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">
+          {{ field.label }}
+          {% if field.field.required %}<span style="color:crimson;">*</span>{% endif %}
+        </label>
+        {{ field }}
+        {% if field.help_text %}
+          <div style="color:gray; font-size:12px; margin-top:5px;">{{ field.help_text }}</div>
+        {% endif %}
+        {% if field.errors %}
+          <div style="color:crimson; font-size:13px; margin-top:5px;">{{ field.errors|join:", " }}</div>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <button type="submit" class="btn btn-brand w-100 mt-2" style="padding:12px;">
+      Create Account
+    </button>
+  </form>
+
+  <p style="text-align:center; color:gray; margin-top:24px; font-size:14px;">
+    Already have an account? <a href="{% url 'login' %}">Log in</a>
+  </p>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+  input, select, textarea {
+    width: 100%;
+    background-color: black !important;
+    border: 1px solid dimgray !important;
+    color: white !important;
+    border-radius: 10px;
+    padding: 10px 16px;
+  }
+
+  input:focus, select:focus, textarea:focus {
+    background-color: black !important;
+    border-color: crimson !important;
+    box-shadow: 0 0 0 3px rgba(220, 20, 60, 0.15) !important;
+    outline: none;
+  }
+</style>
+{% endblock %}

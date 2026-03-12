@@ -16,7 +16,7 @@ from .forms import SignUpForm, EventForm, RegistrationForm
 # HOME PAGE
 # --------------------------------------------------
 def home(request):
-    """The landing page with featured events"""
+
     upcoming_events = Event.objects.filter(is_published=True).order_by('date')
     categories      = Category.objects.all()
     total_events    = Event.objects.filter(is_published=True).count()
@@ -31,7 +31,6 @@ def home(request):
 # EVENT LIST
 # --------------------------------------------------
 def event_list(request):
-    """All events, with search and category filter"""
     events     = Event.objects.filter(is_published=True)
     categories = Category.objects.all()
 
@@ -44,7 +43,7 @@ def event_list(request):
             Q(location__icontains=search)
         )
 
-    # Category filter
+
     cat_id = request.GET.get('category', '')
     if cat_id:
         events = events.filter(category__id=cat_id)
@@ -61,7 +60,6 @@ def event_list(request):
 # EVENT DETAIL
 # --------------------------------------------------
 def event_detail(request, pk):
-    """One event's full page"""
     event = get_object_or_404(Event, pk=pk, is_published=True)
 
     # Is the current user already registered?
@@ -82,14 +80,14 @@ def event_detail(request, pk):
 # --------------------------------------------------
 @login_required
 def event_create(request):
-    """Page to create a new event"""
+
     if request.method == 'POST':
         form = EventForm(request.POST, request.FILES)
         if form.is_valid():
             event           = form.save(commit=False)  # Don't save yet
             event.organizer = request.user             # Attach the logged-in user
             event.save()
-            messages.success(request, f'🎉 "{event.title}" has been created!')
+            messages.success(request, f' "{event.title}" has been created!')
             return redirect('event_detail', pk=event.pk)
     else:
         form = EventForm()
@@ -102,7 +100,7 @@ def event_create(request):
 # --------------------------------------------------
 @login_required
 def event_edit(request, pk):
-    """Page to edit an existing event"""
+
     event = get_object_or_404(Event, pk=pk)
 
     # Only the organizer can edit
@@ -114,7 +112,7 @@ def event_edit(request, pk):
         form = EventForm(request.POST, request.FILES, instance=event)
         if form.is_valid():
             form.save()
-            messages.success(request, f'✅ "{event.title}" has been updated!')
+            messages.success(request, f' "{event.title}" has been updated!')
             return redirect('event_detail', pk=event.pk)
     else:
         form = EventForm(instance=event)
@@ -127,7 +125,7 @@ def event_edit(request, pk):
 # --------------------------------------------------
 @login_required
 def event_delete(request, pk):
-    """Confirm and delete an event"""
+
     event = get_object_or_404(Event, pk=pk)
 
     if event.organizer != request.user:
@@ -137,7 +135,7 @@ def event_delete(request, pk):
     if request.method == 'POST':
         title = event.title
         event.delete()
-        messages.success(request, f'🗑️ "{title}" has been deleted.')
+        messages.success(request, f'🗑 "{title}" has been deleted.')
         return redirect('event_list')
 
     return render(request, 'events/event_confirm_delete.html', {'event': event})
@@ -148,7 +146,7 @@ def event_delete(request, pk):
 # --------------------------------------------------
 @login_required
 def event_register(request, pk):
-    """Sign up for an event"""
+
     event = get_object_or_404(Event, pk=pk, is_published=True)
 
     # Stop double-registration
@@ -168,7 +166,7 @@ def event_register(request, pk):
             reg.event = event
             reg.user  = request.user
             reg.save()
-            messages.success(request, f"🎟️ You're registered for {event.title}!")
+            messages.success(request, f" You're registered for {event.title}!")
             return redirect('my_tickets')
     else:
         form = RegistrationForm()
@@ -215,7 +213,7 @@ def cancel_registration(request, pk):
 # SIGN UP
 # --------------------------------------------------
 def signup(request):
-    """New user registration page"""
+
     if request.user.is_authenticated:
         return redirect('home')
 
@@ -224,7 +222,7 @@ def signup(request):
         if form.is_valid():
             user = form.save()
             login(request, user)   # Log them in automatically
-            messages.success(request, f"Welcome, {user.username}! 👋")
+            messages.success(request, f"Welcome, {user.username}! ")
             return redirect('home')
     else:
         form = SignUpForm()

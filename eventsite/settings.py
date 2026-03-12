@@ -6,22 +6,22 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Keep this secret before going live!
+
 SECRET_KEY = 'django-insecure-change-me-before-going-live-abc123xyz'
 
-# True = helpful error pages while building
+
 DEBUG = True
 
 ALLOWED_HOSTS = ['*']
 
 INSTALLED_APPS = [
-    'django.contrib.admin',        # Built-in admin panel
-    'django.contrib.auth',         # Login / logout / users
+    'django.contrib.admin',
+    'django.contrib.auth',
     'django.contrib.contenttypes',
-    'django.contrib.sessions',     # Remembers who is logged in
-    'django.contrib.messages',     # Flash messages ("Event saved!")
-    'django.contrib.staticfiles',  # CSS / JS files
-    'events',                      # OUR app
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'events',
 ]
 
 MIDDLEWARE = [
@@ -54,7 +54,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'eventsite.wsgi.application'
 
-# Simple file-based database — no installation needed
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
